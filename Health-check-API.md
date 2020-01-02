@@ -16,16 +16,6 @@ Supported checks are following:
 `{"database":{"message":"Schema version: 20191025092912","success":true,"time":0.005994000006467104}}`
 Sets JSON 'success' field to false if DB connection is down.
 
-* Internal API check, checks if GET-request to the internal API url (which is set by Setting key `check_api_url`) returns HTTP-status 200 OK. Text output via `healthcheck/api`, JSON output via `healthcheck/api.json`.
-JSON Example: 
-`{"api":{"message":"No API check url set","success":false,"time":0.00583899999037385}}`
- Sets JSON 'success' field to false if there is no API url set or if API url responds with anything other than 200 OK. 
-Possible values for JSON 'message' field: 
-  * `No API check url set`
-  * `API is down`
-  * `API is up and OK`.
-
-
 * Registry integration check. Text output via `healthcheck/registry`, JSON output via `healthcheck/registry.json`. JSON example:
 `{"registry":{"message":"Registry integration is up and running","success":true,"time":1.0232160000596195}}`
 Sets JSON 'success' field to false if registry integration disabled, if no registry URL set or if registry URL esponds with anything other than 200 OK. 
